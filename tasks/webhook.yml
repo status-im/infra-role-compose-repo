@@ -21,3 +21,12 @@
     github_webhook_create_user_and_group: '{{ compose_repo_create_user_and_group }}'
     github_webhook_post_command: |-
       /usr/bin/sudo systemctl restart {{ compose_repo_compose_service_name }}
+
+- name: Wait for the webhook service to check out the repo
+  wait_for:
+    host:    '127.0.0.1'
+    port:    '{{ compose_repo_webhook_port }}'
+    timeout: '{{ compose_repo_webhook_clone_timeout }}'
+    msg: >-
+      The repo was not checked out in time, the webhook service is not listening on port {{ compose_repo_webhook_port }}.
+      Check the webhook service logs: journalctl -u {{ compose_repo_webhook_service_name }}
