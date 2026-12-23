@@ -34,6 +34,8 @@ compose_repo_registries: []
 # Webhook service
 compose_repo_webhook_service_name: '{{ compose_repo_service_name }}-webhook'
 compose_repo_webhook_port: 6060
+# The webhook service clones the repo before it starts listening, wait this long (sec) for that
+compose_repo_webhook_clone_timeout: 300
 compose_repo_webhook_meta: {}
 compose_repo_webhook_tags: ['{{ compose_repo_service_name }}']
 #compose_repo_webhook_secret: ~
